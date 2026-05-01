@@ -1,0 +1,174 @@
+# 📲 Automatización de Registro de Pagos con OCR
+
+## 🧠 Descripción del Proyecto
+
+Este proyecto implementa un sistema automatizado para el registro de pagos realizados a través de aplicaciones como Yape o Plin. El sistema permite recibir capturas de pantalla enviadas por Telegram, procesarlas mediante reconocimiento óptico de caracteres (OCR) y almacenar automáticamente la información extraída en una hoja de cálculo.
+
+La solución integra múltiples tecnologías como n8n (automatización de flujos), una API en Python para el procesamiento de imágenes, Docker para la gestión del entorno y ngrok para la conexión entre servicios locales y la nube.
+
+---
+
+## ⚙️ Tecnologías Utilizadas
+
+* n8n (automatización de flujos)
+* Python (FastAPI / OCR)
+* Docker y Docker Compose
+* ngrok (tunelización)
+* Telegram Bot API
+* Google Sheets / Excel
+
+---
+
+## 🏗️ Arquitectura del Sistema
+
+El sistema sigue una arquitectura híbrida:
+
+* n8n se ejecuta en la nube (SaaS)
+* La API OCR se ejecuta localmente en Docker
+* ngrok expone la API local mediante HTTPS
+* Telegram actúa como canal de entrada de datos
+
+---
+
+## 🚀 Flujo de Funcionamiento
+
+1. El usuario envía una captura de pago por Telegram
+2. n8n recibe la imagen
+3. n8n envía la imagen a la API Python (OCR)
+4. La API procesa la imagen y extrae:
+
+   * Monto
+   * Fecha
+   * Número de operación
+5. n8n registra los datos en Google Sheets
+6. n8n envía una confirmación automática al usuario
+
+---
+
+## 📦 Requisitos Previos
+
+Antes de ejecutar el proyecto, asegúrate de tener instalado:
+
+* Docker
+* Docker Compose
+* Node.js (opcional)
+* ngrok
+* Cuenta de Telegram (para crear el bot)
+* Cuenta de Google (para Sheets)
+
+---
+
+## 🐳 Ejecución del Proyecto
+
+### 🔹 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/tu-usuario/tu-repo.git
+cd tu-repo
+```
+
+---
+
+### 🔹 2. Levantar el entorno con Docker
+
+```bash
+docker-compose up --build
+```
+
+---
+
+### 🔹 3. Verificar API
+
+Abrir en navegador:
+
+```
+http://localhost:8000
+```
+
+---
+
+### 🔹 4. Ejecutar ngrok
+
+```bash
+ngrok http 8000
+```
+
+Copiar la URL generada:
+
+```
+https://xxxx.ngrok.io
+```
+
+---
+
+### 🔹 5. Configurar n8n
+
+En el nodo HTTP Request, colocar:
+
+```
+https://xxxx.ngrok.io/procesar-imagen
+```
+
+---
+
+### 🔹 6. Configurar Bot de Telegram
+
+* Crear bot con BotFather
+* Obtener TOKEN
+* Configurar en n8n
+
+---
+
+### 🔹 7. Ejecutar flujo
+
+* Activar workflow en n8n
+* Enviar imagen al bot
+* Verificar respuesta automática
+
+---
+
+## 📊 Estructura del Proyecto
+
+```
+📁 proyecto/
+ ├── 📁 api/
+ │    └── main.py
+ ├── docker-compose.yml
+ ├── Dockerfile
+ ├── requirements.txt
+ └── README.md
+```
+
+---
+
+## 📸 Ejemplo de Uso
+
+1. Enviar imagen de pago por Telegram
+2. El sistema procesa automáticamente
+3. Se registra en Excel/Sheets
+4. Se recibe confirmación
+
+---
+
+## ⚠️ Consideraciones
+
+* ngrok genera URLs temporales
+* La API debe estar siempre activa
+* La calidad de la imagen afecta el OCR
+
+---
+
+## 🔥 Mejoras Futuras
+
+* Despliegue completo en la nube
+* Validación avanzada de datos
+* Dashboard de reportes
+* Integración con base de datos
+
+---
+
+## 👨‍💻 Autor
+
+Proyecto desarrollado como parte de un sistema de automatización de pagos utilizando OCR e integración de servicios.
+
+---
